@@ -1,0 +1,207 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+
+  /* ── Dark (default) ──────────────────────────────────────────────────── */
+  :root,
+  [data-theme="dark"] {
+    --background: 222 28% 6%;
+    --foreground: 214 24% 90%;
+
+    --card: 222 25% 9%;
+    --card-foreground: 214 24% 90%;
+
+    --popover: 222 25% 9%;
+    --popover-foreground: 214 24% 90%;
+
+    --primary: 217 91% 65%;
+    --primary-foreground: 222 28% 6%;
+
+    --secondary: 222 22% 13%;
+    --secondary-foreground: 214 20% 80%;
+
+    --muted: 222 20% 15%;
+    --muted-foreground: 214 12% 52%;
+
+    --accent: 217 91% 65%;
+    --accent-foreground: 222 28% 6%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 214 40% 98%;
+
+    --border: 222 18% 17%;
+    --input: 222 18% 17%;
+    --ring: 217 91% 65%;
+    --radius: 0.5rem;
+
+    --sidebar-background: 222 25% 9%;
+    --sidebar-foreground: 214 24% 90%;
+    --sidebar-primary: 217 91% 65%;
+    --sidebar-primary-foreground: 222 28% 6%;
+    --sidebar-accent: 222 20% 15%;
+    --sidebar-accent-foreground: 214 24% 90%;
+    --sidebar-border: 222 18% 17%;
+    --sidebar-ring: 217 91% 65%;
+
+    --gradient-primary: linear-gradient(135deg, hsl(217 91% 65%), hsl(235 85% 70%));
+    --gradient-hero: linear-gradient(180deg, hsl(222 28% 6% / 0.6), hsl(222 28% 6% / 0.95));
+    --shadow-glow: 0 0 30px hsl(217 91% 65% / 0.15);
+    --shadow-card: 0 4px 24px hsl(0 0% 0% / 0.4);
+  }
+
+  /* ── White / Light ───────────────────────────────────────────────────── */
+  [data-theme="white"] {
+    --background: 210 40% 98%;
+    --foreground: 222 47% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    --primary: 217 80% 48%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 214 32% 91%;
+    --secondary-foreground: 222 47% 20%;
+
+    --muted: 214 32% 93%;
+    --muted-foreground: 215 16% 47%;
+
+    --accent: 217 80% 48%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214 32% 86%;
+    --input: 214 32% 86%;
+    --ring: 217 80% 48%;
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 222 47% 11%;
+    --sidebar-primary: 217 80% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 214 32% 93%;
+    --sidebar-accent-foreground: 222 47% 11%;
+    --sidebar-border: 214 32% 86%;
+    --sidebar-ring: 217 80% 48%;
+
+    --gradient-primary: linear-gradient(135deg, hsl(217 80% 48%), hsl(235 75% 58%));
+    --gradient-hero: linear-gradient(180deg, hsl(210 40% 98% / 0.5), hsl(210 40% 98% / 0.97));
+    --shadow-glow: 0 0 30px hsl(217 80% 48% / 0.12);
+    --shadow-card: 0 4px 24px hsl(220 14% 16% / 0.08);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.2s ease, box-shadow 0.3s ease;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Inter', sans-serif;
+  }
+
+  code, .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-primary);
+  }
+
+  .glow-border {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .glass {
+    @apply bg-card/60 backdrop-blur-xl border border-border/50;
+  }
+
+  /* Subtle dot grid for section backgrounds */
+  .section-dots {
+    background-image: radial-gradient(hsl(var(--border) / 0.9) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+
+  /* Gradient section divider line */
+  .divider-gradient {
+    background: linear-gradient(to right, hsl(var(--border)), transparent);
+  }
+}
+
+/* ── Hero animated gradient orbs ────────────────────────────────────────── */
+.hero-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.hero-orb-1 {
+  width: min(55vw, 640px);
+  height: min(55vw, 640px);
+  background: hsl(var(--primary) / 0.10);
+  top: -20%;
+  right: -12%;
+  animation: orb-float 16s ease-in-out infinite;
+}
+
+.hero-orb-2 {
+  width: min(40vw, 480px);
+  height: min(40vw, 480px);
+  background: hsl(var(--primary) / 0.07);
+  bottom: -18%;
+  left: -10%;
+  animation: orb-float 20s ease-in-out infinite reverse;
+}
+
+.hero-orb-3 {
+  width: min(28vw, 320px);
+  height: min(28vw, 320px);
+  background: hsl(var(--accent) / 0.05);
+  top: 38%;
+  right: 28%;
+  animation: orb-float 12s ease-in-out infinite 5s;
+}
+
+@keyframes orb-float {
+  0%, 100% { transform: translate(0px, 0px) scale(1); }
+  33%       { transform: translate(28px, -28px) scale(1.04); }
+  66%       { transform: translate(-18px, 18px) scale(0.96); }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--background));
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted));
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary));
+}
