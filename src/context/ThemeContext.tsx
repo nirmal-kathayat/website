@@ -28,7 +28,8 @@ export const useTheme = () => useContext(ThemeContext);
 export const ThemeProvider = ({ children }: { children: ReactNode }) => {
     const [themeId, setThemeId] = useState<ThemeId>(() => {
         const saved = localStorage.getItem("portfolio-theme") as ThemeId;
-        return (["dark", "white"] as ThemeId[]).includes(saved) ? saved : "dark";
+        // Light is the default first impression for recruiters; dark remains a toggle
+        return (["dark", "white"] as ThemeId[]).includes(saved) ? saved : "white";
     });
 
     const theme = themes.find((t) => t.id === themeId) ?? themes[0];

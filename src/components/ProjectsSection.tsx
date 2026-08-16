@@ -3,26 +3,35 @@ import { ExternalLink, Folder } from "lucide-react";
 
 const projects = [
   {
-    title: "BusSewa CSD/CRM",
+    title: "BusSewa — Ticketing & CRM",
     period: "June 2025 – Present",
     description:
-      "A Customer Service & CRM system to manage customer inquiries, ticket follow-ups, and service tracking for BusSewa users, focusing on reliable back-end workflows and clear interfaces for support teams.",
-    tech: ["Laravel", "MySQL", "jQuery", "Bootstrap"],
+      "Production booking and CRM backend for Nepal's real-time bus ticketing platform: concurrent seat reservation, eSewa payment flows with idempotent callbacks, queue-driven refunds, and service analytics used by operations leadership.",
+    tech: ["Laravel", "MySQL", "Redis", "Vue.js", "eSewa"],
+    link: "https://bussewa.com",
     featured: true,
+  },
+  {
+    title: "Hamtos Computers",
+    period: "Completed",
+    description:
+      "Responsive React storefront for a Dubai-based IT hardware distributor (Huawei, MikroTik, Ubiquiti, D-Link). Dynamic listing, filtering, and search against REST APIs — cut initial page load from 3.2s to 1.8s with lazy loading and leaner state.",
+    tech: ["React.js", "JavaScript", "REST API", "HTML5", "CSS3"],
+    link: "https://hamtos.com",
   },
   {
     title: "Nexuguru Enotes",
     period: "May 2024 – Present",
     description:
-      "LMS-based learning platform for students of any standard. Features content management by grade and subject with faculty and course allocations, emphasizing maintainable modules and secure access control.",
-    tech: ["Laravel", "jQuery", "MySQL", "Blade"],
+      "E-learning platform backend and admin for study materials, courses, and entrance prep. Content lifecycle management with scoped permissions and nested multi-category schema so non-technical staff can publish without developers.",
+    tech: ["Laravel", "MySQL", "Blade", "REST API"],
     link: "https://nexuguru.com/",
   },
   {
-    title: "Nepal Outdoor Expedition",
+    title: "Nepal Outdoor Expeditions",
     period: "July 2024 – Feb 2025",
     description:
-      "Tourism and travel platform for promoting Nepal. Includes package management, blog system, reviews, and testimonials, built as a responsive Laravel application tailored for SEO-friendly content publishing.",
+      "End-to-end travel platform for a Nepal Tourism Board licensed operator: tour packages, booking inquiries, reviews, blog publishing, and admin workflow tracking.",
     tech: ["Laravel", "PHP", "MySQL", "Bootstrap"],
     link: "https://nepaloutdoorexpeditions.com/",
   },
@@ -38,15 +47,8 @@ const projects = [
     title: "Hotel Management System",
     period: "Completed",
     description:
-      "Full-stack Laravel application for hotel operations including room booking, table reservations, food ordering (KOT system), authentication, and sales/purchase reports, designed for day-to-day use by non-technical hotel staff.",
+      "Full-stack Laravel application for hotel operations including room booking, table reservations, food ordering (KOT), authentication, and sales/purchase reports for day-to-day use by non-technical staff.",
     tech: ["Laravel", "PHP", "MySQL", "Bootstrap"],
-  },
-  {
-    title: "Inventory Management System",
-    period: "Completed",
-    description:
-      "Comprehensive inventory management solution for supermarkets and marts in Nepal, streamlining stock tracking, sales, and reporting with a clean Laravel MVC structure and optimized MySQL queries.",
-    tech: ["Laravel", "MySQL", "Bootstrap", "jQuery"],
   },
 ];
 

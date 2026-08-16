@@ -5,22 +5,29 @@ const skillCategories = [
   {
     icon: Code2,
     title: "Languages & Frameworks",
-    skills: ["PHP", "Laravel (v8–v12)", "JavaScript", "jQuery", "Blade"],
+    skills: ["PHP 8.x", "Laravel (v8–v13)", "JavaScript", "React.js", "Vue.js", "Blade"],
   },
   {
     icon: Layout,
     title: "Front-End",
-    skills: ["HTML5", "CSS3", "Bootstrap", "Tailwind CSS", "Vue.js"],
+    skills: ["HTML5", "CSS3", "Tailwind CSS", "Bootstrap", "jQuery"],
   },
   {
     icon: Database,
-    title: "Back-End & Database",
-    skills: ["MySQL", "RESTful APIs", "MVC Architecture"],
+    title: "Backend & Data",
+    skills: [
+      "MySQL",
+      "Redis",
+      "REST APIs",
+      "Queues & Jobs",
+      "Sanctum / JWT",
+      "Service-Repository",
+    ],
   },
   {
     icon: Wrench,
-    title: "Tools & Platforms",
-    skills: ["Git", "GitHub", "GitLab", "API Integration"],
+    title: "Testing & DevOps",
+    skills: ["PHPUnit", "Pest", "Docker", "GitHub Actions", "Git", "Nginx / Apache"],
   },
 ];
 

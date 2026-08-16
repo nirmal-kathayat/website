@@ -1,9 +1,9 @@
 import { motion } from "framer-motion";
 
 const stats = [
-  { value: "2+",  label: "Years Experience" },
+  { value: "3+",  label: "Years Experience" },
   { value: "6+",  label: "Projects Built" },
-  { value: "10+", label: "Technologies" },
+  { value: "15+", label: "Technologies" },
   { value: "2",   label: "Companies" },
 ];
 
@@ -46,29 +46,28 @@ const AboutSection = () => {
           {/* Text content */}
           <div className="space-y-4 text-muted-foreground leading-relaxed max-w-3xl">
             <p>
-              I'm a passionate Software Developer based in{" "}
-              <span className="text-foreground font-medium">Nepal</span>. With over a year of hands-on
-              experience, I specialize in building scalable and maintainable web applications using{" "}
-              <span className="text-foreground font-medium">Laravel</span> and modern JavaScript
-              frameworks, delivering solutions for business, education, and tourism sectors for both
-              local and international clients.
+              I'm a{" "}
+              <span className="text-foreground font-medium">Laravel Backend Engineer</span> based in{" "}
+              <span className="text-foreground font-medium">Kathmandu, Nepal</span>, with about{" "}
+              <span className="text-foreground font-medium">3 years</span> building and owning
+              production systems for transport, e-commerce, education, and tourism. I specialize in
+              RESTful APIs, MySQL optimization, Redis caching, and reliable money-handling flows.
             </p>
             <p>
-              Currently, I'm working at{" "}
+              Currently at{" "}
               <span className="text-foreground font-medium">
-                Diyalo Technologies (powered by BusSewa)
-              </span>{" "}
-              where I develop and maintain a Customer Service & CRM system used daily by support teams.
-              I also continue contributing at{" "}
-              <span className="text-foreground font-medium">Ftech Business and Solutions</span>, building
-              Laravel-based solutions that follow clean architecture, secure coding practices, and
-              reliable database design.
+                Diyalo Technologies (BusSewa)
+              </span>
+              , I own booking and CRM backend modules — concurrent seat reservation, idempotent
+              payment callbacks, and queue-driven refund automation. Previously at{" "}
+              <span className="text-foreground font-medium">Ftech Business and Solutions</span>, I
+              shipped Laravel applications end to end for local and international clients.
             </p>
             <p>
               I completed my{" "}
               <span className="text-foreground font-medium">Bachelor of Computer Application</span> at
-              Kathford College of Engineering and Management, and I hold a certificate in Front-End
-              Development with React.js, JavaScript & Figma.
+              Kathford International College of Engineering and Management, and hold certificates in
+              Front-End Development with React.js, JavaScript Fundamentals, and UI Design with Figma.
             </p>
           </div>
         </motion.div>

@@ -2,25 +2,28 @@ import { motion } from "framer-motion";
 
 const experiences = [
   {
-    company: "Diyalo Technologies Pvt. Ltd",
-    subtitle: "Powered By BusSewa",
-    role: "Laravel Developer",
+    company: "Diyalo Technologies Pvt. Ltd.",
+    subtitle: "BusSewa — Nepal's real-time bus ticketing platform",
+    role: "Laravel Backend Developer",
     period: "Jun 2025 – Present",
     current: true,
     points: [
-      "Developing and maintaining a Customer Service & CRM system to manage customer inquiries, ticket follow-ups, and service tracking for BusSewa users.",
-      "Optimizing complex raw SQL queries and integrated real-time dashboards, boosting data retrieval speed and visibility for booking, ticket sales, and customer analytics.",
+      "Engineered concurrent seat reservation with row-level locking and Redis TTL holds across 50,000+ daily seat inventory and 300+ operators — eliminating double-booking at peak.",
+      "Integrated eSewa end to end with idempotent callback verification and automated reconciliation — 1000+ transactions per month with zero duplicate charges from repeated gateway callbacks.",
+      "Moved refunds, complaint escalation, and notifications onto Laravel Queues with retry/backoff, cutting manual support actions by roughly 70%.",
+      "Refactored core modules into a service-repository architecture, added PHPUnit/Pest coverage for payment and seat-locking flows, and automated CI/CD with Docker and GitHub Actions.",
     ],
   },
   {
-    company: "Ftech Business and Solutions Pvt. Ltd",
-    role: "Laravel Developer",
-    period: "Dec 2023 – Present",
-    current: true,
+    company: "Ftech Business and Solutions Pvt. Ltd.",
+    role: "PHP / Laravel Developer",
+    period: "Dec 2023 – May 2025",
+    current: false,
     points: [
-      "Developed and maintained Laravel-based business and tourism websites to enhance online presence and customer interaction.",
-      "Implemented clean, secure back-end logic and responsive front-end components for optimized user experience.",
-      "Collaborated with cross-functional teams to deliver on-time project milestones.",
+      "Shipped 5 Laravel applications end to end for tourism, hospitality, e-commerce, and SMB clients — averaging about 7 weeks from kickoff to production launch.",
+      "Designed custom CMS platforms for tours, education, blogs, and bookings; handed 4 of them to non-technical client teams who manage content without developer support.",
+      "Built multi-tenant authentication and granular RBAC with per-client business rules across 8 distinct roles and permission sets.",
+      "Owned full-stack delivery: requirements, database design, REST APIs, frontend, deployment, and production support.",
     ],
   },
 ];

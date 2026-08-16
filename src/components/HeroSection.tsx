@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { ArrowRight, ChevronDown } from "lucide-react";
 
-const techStack = ["Laravel", "PHP", "React", "Vue.js", "MySQL", "jQuery"];
+const techStack = ["Laravel", "PHP", "MySQL", "Redis", "React", "Vue.js"];
 
 const HeroSection = () => {
   const scrollTo = (id: string) => {
@@ -69,7 +69,7 @@ const HeroSection = () => {
             transition={{ delay: 0.7, duration: 0.5 }}
             className="text-xl md:text-2xl font-medium text-muted-foreground mb-6"
           >
-            Full Stack Software Developer
+            Laravel Backend Engineer
           </motion.h2>
 
           <motion.p
@@ -78,8 +78,8 @@ const HeroSection = () => {
             transition={{ delay: 0.85, duration: 0.5 }}
             className="max-w-lg text-muted-foreground text-base md:text-lg mb-10 mx-auto md:mx-0 leading-relaxed"
           >
-            I build robust, scalable web applications — from clean back-end architecture to polished UIs.
-            Based in Nepal, open to remote opportunities worldwide.
+            I build production Laravel systems where concurrency, payments, and data accuracy matter —
+            from REST APIs and MySQL to queues, Redis, and polished UIs. Based in Nepal, open to remote roles worldwide.
           </motion.p>
 
           <motion.div
