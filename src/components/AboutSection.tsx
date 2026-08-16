@@ -35,9 +35,9 @@ const AboutSection = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.08, duration: 0.5 }}
-                className="rounded-xl border border-border bg-card/60 backdrop-blur-sm p-5 text-center hover:border-primary/40 hover:bg-primary/5 transition-all duration-300 group"
+                className="rounded-xl border border-border bg-card p-5 text-center"
               >
-                <div className="text-2xl font-extrabold text-gradient mb-1">{stat.value}</div>
+                <div className="text-2xl font-extrabold text-primary mb-1">{stat.value}</div>
                 <div className="text-xs text-muted-foreground font-medium tracking-wide">{stat.label}</div>
               </motion.div>
             ))}

@@ -26,12 +26,6 @@ const ContactSection = () => {
   return (
     <section id="contact" className="py-28 relative overflow-hidden">
       <div className="absolute inset-0 section-dots opacity-20 pointer-events-none" aria-hidden="true" />
-      {/* Subtle radial glow */}
-      <div
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full pointer-events-none"
-        style={{ background: "hsl(var(--primary) / 0.04)", filter: "blur(80px)" }}
-        aria-hidden="true"
-      />
 
       <div className="relative z-10 container mx-auto px-6 max-w-2xl text-center">
         <motion.div
@@ -60,13 +54,13 @@ const ContactSection = () => {
             {contactItems.map((item, i) => {
               const Icon = item.icon;
               const inner = (
-                <div className="flex items-center gap-3 px-4 py-3 rounded-xl border border-border bg-card/60 backdrop-blur-sm hover:border-primary/40 hover:bg-primary/5 transition-all duration-200 group">
+                <div className="flex items-center gap-3 px-4 py-3 rounded-xl border border-border bg-card group">
                   <Icon className="w-4 h-4 text-primary shrink-0" />
                   <div className="text-left">
                     <div className="text-[10px] text-muted-foreground/55 font-mono uppercase tracking-wide">
                       {item.label}
                     </div>
-                    <div className="text-xs text-foreground font-medium group-hover:text-primary transition-colors duration-200">
+                    <div className="text-xs text-foreground font-medium group-hover:text-primary transition-colors duration-150">
                       {item.value}
                     </div>
                   </div>
@@ -84,7 +78,7 @@ const ContactSection = () => {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <a
               href="mailto:nirmalkathayat977@gmail.com"
-              className="inline-flex items-center gap-2 px-8 py-3 rounded-lg bg-primary text-primary-foreground font-semibold hover:opacity-90 hover:-translate-y-0.5 transition-all duration-200 shadow-lg shadow-primary/25"
+              className="inline-flex items-center gap-2 px-8 py-3 rounded-lg bg-primary text-primary-foreground font-semibold hover:bg-primary/90 transition-colors duration-150"
             >
               <Mail className="w-4 h-4" />
               Send Email
@@ -93,7 +87,7 @@ const ContactSection = () => {
               href="https://wa.me/9779865746643?text=Hi Nirmal, I'd like to get in touch with you."
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-8 py-3 rounded-lg border border-border bg-card/40 text-foreground font-semibold hover:border-primary/50 hover:text-primary hover:-translate-y-0.5 transition-all duration-200"
+              className="inline-flex items-center gap-2 px-8 py-3 rounded-lg border border-border bg-background text-foreground font-semibold hover:border-foreground/30 transition-colors duration-150"
             >
               <MessageCircle className="w-4 h-4" />
               Chat on WhatsApp

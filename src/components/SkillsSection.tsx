@@ -61,10 +61,10 @@ const SkillsSection = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.1, duration: 0.5 }}
-                  className="group rounded-2xl border border-border bg-card/60 backdrop-blur-sm p-6 hover:border-primary/30 transition-all duration-300"
+                  className="group rounded-2xl border border-border bg-card p-6"
                 >
                   <div className="flex items-center gap-3 mb-5">
-                    <div className="p-2 rounded-lg bg-primary/10 border border-primary/20 text-primary group-hover:bg-primary/15 transition-colors duration-200">
+                    <div className="p-2 rounded-lg bg-secondary text-muted-foreground">
                       <Icon className="w-4 h-4" />
                     </div>
                     <h3 className="text-sm font-semibold text-foreground">{cat.title}</h3>
@@ -73,7 +73,7 @@ const SkillsSection = () => {
                     {cat.skills.map((skill) => (
                       <span
                         key={skill}
-                        className="text-xs font-mono px-3 py-1.5 rounded-lg bg-secondary/60 border border-border text-muted-foreground hover:border-primary/40 hover:text-primary hover:bg-primary/5 transition-all duration-200 cursor-default"
+                        className="text-xs font-mono px-3 py-1.5 rounded-lg bg-secondary/60 border border-border text-muted-foreground"
                       >
                         {skill}
                       </span>

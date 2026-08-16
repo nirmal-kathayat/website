@@ -56,10 +56,10 @@ const ExperienceSection = () => {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.15, duration: 0.5 }}
-                className="group relative rounded-2xl border border-border bg-card/60 backdrop-blur-sm p-6 md:p-8 hover:border-primary/30 transition-all duration-300 overflow-hidden"
+                className="group relative rounded-2xl border border-border bg-card p-6 md:p-8 overflow-hidden"
               >
-                {/* Left gradient accent bar */}
-                <div className="absolute left-0 top-0 bottom-0 w-0.5 rounded-l-2xl bg-gradient-to-b from-primary/70 via-primary/40 to-primary/10 group-hover:via-primary/90 transition-all duration-300" />
+                {/* Left accent bar */}
+                <div className="absolute left-0 top-0 bottom-0 w-0.5 rounded-l-2xl bg-border group-hover:bg-primary/50 transition-colors duration-150" />
 
                 <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-5">
                   <div>

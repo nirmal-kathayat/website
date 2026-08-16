@@ -15,7 +15,9 @@
     "test:e2e:ui": "playwright test --ui",
     "test:e2e:headed": "playwright test --headed",
     "test:e2e:report": "playwright show-report",
-    "test:e2e:update": "playwright test --update-snapshots"
+    "test:e2e:update": "playwright test --update-snapshots",
+    "design:browser": "node scripts/design-browser.mjs",
+    "design:pass": "node scripts/design-pass.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",

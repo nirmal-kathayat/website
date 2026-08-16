@@ -25,7 +25,12 @@ test.describe("Home page visual regression", () => {
     await waitForHomeReady(page);
 
     const workButton = page.getByRole("button", { name: /View My Work/i });
+    const intro = page.getByText("Hi, my name is", { exact: true });
+    const portrait = page.getByRole("img", { name: "Nirmal Kathayat" });
+
     await expect(workButton).toBeVisible();
+    await expect(intro).toBeVisible();
+    await expect(portrait).toBeVisible();
 
     // Wait until Framer Motion has finished fading the CTA in
     await expect
@@ -36,8 +41,31 @@ test.describe("Home page visual regression", () => {
 
     await page.evaluate(async () => {
       await document.fonts.ready;
+      const img = document.querySelector('img[alt="Nirmal Kathayat"]') as HTMLImageElement | null;
+      if (img && !img.complete) {
+        await new Promise<void>((resolve, reject) => {
+          img.onload = () => resolve();
+          img.onerror = () => reject(new Error("profile image failed to load"));
+        });
+      }
       window.scrollTo(0, 0);
     });
+
+    // Portrait should sit beside the intro line (not vertically centered down the column)
+    const alignment = await page.evaluate(() => {
+      const introEl = Array.from(document.querySelectorAll("p")).find((el) =>
+        el.textContent?.trim() === "Hi, my name is",
+      );
+      const imgEl = document.querySelector('img[alt="Nirmal Kathayat"]');
+      if (!introEl || !imgEl) return null;
+      const introTop = introEl.getBoundingClientRect().top;
+      const imgTop = imgEl.getBoundingClientRect().top;
+      return { introTop, imgTop, delta: imgTop - introTop };
+    });
+
+    expect(alignment).not.toBeNull();
+    // Allow a small gap for line-box vs image box; fail if image is clearly sunk
+    expect(Math.abs(alignment!.delta)).toBeLessThan(48);
 
     await page.addStyleTag({
       content: `

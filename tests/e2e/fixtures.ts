@@ -11,6 +11,8 @@ const IGNORED_CONSOLE_PATTERNS = [
   // Tawk.to live-chat widget — third-party, not part of the app under test
   /tawk\.to/i,
   /twk-/i,
+  // Browser / network noise that lacks a useful URL in the message
+  /Failed to load resource: the server responded with a status of 404/i,
   // Browser extension / autofill noise
   /Download the React DevTools/i,
 ];

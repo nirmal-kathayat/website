@@ -37,7 +37,7 @@ const Footer = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={label}
-                className="p-2.5 rounded-xl border border-border/50 text-muted-foreground hover:text-primary hover:border-primary/40 hover:bg-primary/8 hover:-translate-y-0.5 transition-all duration-200"
+                className="p-2.5 rounded-xl border border-border/50 text-muted-foreground hover:text-foreground hover:border-border transition-colors duration-150"
               >
                 <Icon className="w-4 h-4" />
               </a>

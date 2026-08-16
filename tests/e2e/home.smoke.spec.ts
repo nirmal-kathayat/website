@@ -21,9 +21,17 @@ test.describe("Home page smoke", () => {
     await expect(page.getByRole("button", { name: /View My Work/i })).toBeVisible();
     await expect(page.getByRole("button", { name: /Get In Touch/i })).toBeVisible();
 
+    await expect(page.getByRole("img", { name: "Nirmal Kathayat" })).toBeVisible();
+    await expect
+      .poll(async () =>
+        page.getByRole("img", { name: "Nirmal Kathayat" }).evaluate((img: HTMLImageElement) => img.naturalWidth),
+      )
+      .toBeGreaterThan(0);
+
     // Primary nav landmarks
     await expect(page.getByRole("button", { name: "About" })).toBeVisible();
     await expect(page.getByRole("link", { name: "Resume" })).toBeVisible();
+    await expect(page.getByRole("link", { name: /Nirmal Kathayat/i }).first()).toBeVisible();
 
     expect(
       consoleErrors,

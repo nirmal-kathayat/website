@@ -80,22 +80,27 @@ const Navbar = () => {
       initial={{ y: -80 }}
       animate={{ y: 0 }}
       transition={{ duration: 0.5, ease: "easeOut" }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-200 ${
         scrolled
-          ? "glass shadow-lg shadow-background/20 border-b border-border/40"
+          ? "bg-background/90 backdrop-blur-md border-b border-border/40"
           : "bg-transparent"
       }`}
     >
       <div className="container mx-auto flex items-center justify-between py-4 px-6">
-        {/* Logo */}
+        {/* Logo — same profile cutout as the hero */}
         <a
           href="#"
           onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }}
           className="flex items-center gap-2.5 group"
         >
-          <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-primary-foreground font-bold text-sm font-mono shadow-md shadow-primary/30 group-hover:scale-105 transition-transform duration-200">
-            NK
-          </div>
+          <img
+            src="/profile.png"
+            alt=""
+            width={32}
+            height={32}
+            decoding="async"
+            className="w-8 h-8 rounded-lg object-cover object-top bg-secondary/40 ring-1 ring-border/60"
+          />
           <span className="font-semibold text-foreground hidden sm:block group-hover:text-primary transition-colors duration-200 text-sm">
             Nirmal Kathayat
           </span>

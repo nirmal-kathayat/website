@@ -79,16 +79,16 @@ const ProjectsSection = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.08, duration: 0.5 }}
-                className="group relative rounded-2xl bg-card border border-border p-6 flex flex-col hover:border-primary/40 hover:-translate-y-1 transition-all duration-300 hover:shadow-xl hover:shadow-primary/5"
+                className="group relative rounded-2xl bg-card border border-border p-6 flex flex-col"
               >
                 {/* Card header */}
                 <div className="flex items-start justify-between mb-4">
-                  <div className="p-2 rounded-lg bg-primary/10 border border-primary/20 text-primary group-hover:bg-primary/15 transition-colors duration-200">
+                  <div className="p-2 rounded-lg bg-secondary text-muted-foreground">
                     <Folder className="w-5 h-5" />
                   </div>
                   <div className="flex items-center gap-2">
                     {project.featured && (
-                      <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-primary/10 border border-primary/25 text-primary">
+                      <span className="text-[10px] font-mono px-2 py-0.5 rounded-full border border-border text-muted-foreground">
                         Featured
                       </span>
                     )}
@@ -97,7 +97,7 @@ const ProjectsSection = () => {
                         href={project.link}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="p-1.5 rounded-lg text-muted-foreground hover:text-primary hover:bg-primary/10 transition-all duration-200"
+                        className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground transition-colors duration-150"
                         aria-label={`Visit ${project.title}`}
                       >
                         <ExternalLink className="w-4 h-4" />
@@ -106,9 +106,9 @@ const ProjectsSection = () => {
                   </div>
                 </div>
 
-                <h3 className="text-base font-bold mb-1 text-foreground group-hover:text-primary transition-colors duration-200">
+                <h3 className="text-base font-bold mb-1 text-foreground">
                   {project.link ? (
-                    <a href={project.link} target="_blank" rel="noopener noreferrer">
+                    <a href={project.link} target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors duration-150">
                       {project.title}
                     </a>
                   ) : (
@@ -126,7 +126,7 @@ const ProjectsSection = () => {
                   {project.tech.map((t) => (
                     <span
                       key={t}
-                      className="text-[11px] font-mono text-primary/80 bg-primary/8 border border-primary/15 px-2 py-0.5 rounded-md"
+                      className="text-[11px] font-mono text-muted-foreground bg-secondary/60 border border-border px-2 py-0.5 rounded-md"
                     >
                       {t}
                     </span>
