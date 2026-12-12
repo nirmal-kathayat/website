@@ -58,7 +58,7 @@ const HeroSection = () => {
           className="absolute inset-x-0 bottom-0 top-[64px] md:top-0 flex justify-center md:justify-end items-start md:items-end md:pr-[6%] xl:pr-[10%]"
         >
           <motion.img
-            src="/profile.png"
+            src="/profile-hero.png"
             alt="Nirmal Kathayat"
             width={800}
             height={718}
@@ -66,7 +66,7 @@ const HeroSection = () => {
             initial={reduce ? false : { scale: 1.18, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ scale: { duration: 7, ease: [0.16, 1, 0.3, 1] }, opacity: { duration: 1.4, ease: "easeOut" } }}
-            className="hero-portrait w-[96vw] max-w-[560px] md:w-auto md:max-w-none md:h-[78vh] lg:h-[86vh] object-contain origin-bottom select-none"
+            className="hero-portrait w-[80vw] max-w-[340px] md:w-auto md:max-w-none md:h-[min(66vh,560px)] lg:h-[min(72vh,640px)] object-contain origin-bottom select-none"
           />
         </motion.div>
 
