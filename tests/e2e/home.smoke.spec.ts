@@ -10,13 +10,9 @@ test.describe("Home page smoke", () => {
 
     await expect(page).toHaveTitle(/Nirmal|Kathayat|Vite|Portfolio/i);
 
-    // Brand name is split across two h1s in the hero
-    await expect(page.getByRole("heading", { name: "Nirmal", exact: true })).toBeVisible();
-    await expect(page.getByRole("heading", { name: /Kathayat/i })).toBeVisible();
-
-    await expect(
-      page.getByRole("heading", { name: /Laravel Backend Engineer/i }),
-    ).toBeVisible();
+    // Hero: one statement h1, name + role right below it
+    await expect(page.getByRole("heading", { level: 1, name: /I build web apps end to end/i })).toBeVisible();
+    await expect(page.getByText(/Nirmal Kathayat — Full-Stack Developer/i)).toBeVisible();
 
     await expect(page.getByRole("button", { name: /View My Work/i })).toBeVisible();
     await expect(page.getByRole("button", { name: /Get In Touch/i })).toBeVisible();
@@ -30,7 +26,7 @@ test.describe("Home page smoke", () => {
 
     // Primary nav landmarks
     await expect(page.getByRole("button", { name: "About" })).toBeVisible();
-    await expect(page.getByRole("link", { name: "Resume" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Resume", exact: true })).toBeVisible();
     await expect(page.getByRole("link", { name: /Nirmal Kathayat/i }).first()).toBeVisible();
 
     expect(

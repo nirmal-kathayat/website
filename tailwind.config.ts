@@ -16,6 +16,7 @@ export default {
       fontFamily: {
         sans: ["Inter", "sans-serif"],
         mono: ["JetBrains Mono", "monospace"],
+        display: ["Anton", "Impact", "Arial Narrow Bold", "sans-serif"],
       },
       colors: {
         border: "hsl(var(--border))",

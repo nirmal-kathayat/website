@@ -53,5 +53,5 @@ export { expect };
 
 /** Wait until the hero heading is visible — meaningful ready state for the home page. */
 export async function waitForHomeReady(page: Page): Promise<void> {
-  await expect(page.getByRole("heading", { name: "Nirmal", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: /I build web apps end to end/i })).toBeVisible();
 }

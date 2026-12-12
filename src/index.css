@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&family=Anton&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -204,3 +204,57 @@
 ::-webkit-scrollbar-thumb:hover {
   background: hsl(var(--primary));
 }
+
+/* Hero film: faint code-grid that fades toward the edges */
+.hero-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 65% 45%, #000 30%, transparent 80%);
+  mask-image: radial-gradient(ellipse 80% 70% at 65% 45%, #000 30%, transparent 80%);
+}
+
+/* Portrait edges dissolve into the stage instead of ending in hard cuts */
+.hero-portrait {
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 94%);
+  mask-image: linear-gradient(to bottom, #000 55%, transparent 94%);
+}
+@media (min-width: 768px) {
+  .hero-portrait {
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 16%, #000 84%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 16%, #000 84%, transparent 100%);
+  }
+}
+
+/* About: endless impact ticker (list is rendered twice, so -50% loops seamlessly) */
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to   { transform: translateX(calc(-50% - 10px)); }
+}
+.ticker-mask {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+/* Framer's scroll tracking measures targets against the page; a positioned root keeps that exact */
+html { position: relative; }
+
+/* Skills ticker: 32px gap variant of the endless loop */
+@keyframes ticker-gap32 {
+  from { transform: translateX(0); }
+  to   { transform: translateX(calc(-50% - 16px)); }
+}
+
+/* Skills: soft aurora blobs drifting behind the dark toolkit card */
+.aurora-blob {
+  position: absolute;
+  width: 60%;
+  aspect-ratio: 1;
+  border-radius: 9999px;
+  filter: blur(80px);
+  opacity: 0.55;
+}
+@keyframes aurora-a { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(18%,10%) scale(1.15); } }
+@keyframes aurora-b { 0%,100% { transform: translate(0,0) scale(1.1); } 50% { transform: translate(-14%,14%) scale(0.95); } }
+@keyframes aurora-c { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(-10%,-6%) scale(1.2); } }
