@@ -1,5 +1,26 @@
 import { motion, useReducedMotion, type Variants } from "framer-motion";
 import { Code2, Layout, Database, Wrench } from "lucide-react";
+import {
+  siApache,
+  siBootstrap,
+  siCss,
+  siDocker,
+  siGit,
+  siGithubactions,
+  siHtml5,
+  siJavascript,
+  siJquery,
+  siJsonwebtokens,
+  siLaravel,
+  siMysql,
+  siNginx,
+  siPhp,
+  siReact,
+  siRedis,
+  siTailwindcss,
+  siVuedotjs,
+  type SimpleIcon,
+} from "simple-icons";
 
 /* Skills (reference: "Made for all contact sport" ticker + "Built on data" aurora card):
    two endless chip tickers running in opposite directions, then a dark card with a
@@ -7,32 +28,32 @@ import { Code2, Layout, Database, Wrench } from "lucide-react";
 
 const POWER3_OUT = [0.215, 0.61, 0.355, 1] as const;
 
-type Chip = { name: string; mark: string; color: string; dark?: boolean };
+/* Official brand marks from Simple Icons (CC0). Only real brands get a chip here;
+   concepts like REST APIs or queues live in the toolkit card below. */
+type Chip = { name: string; icon: SimpleIcon };
 
 const rowA: Chip[] = [
-  { name: "Laravel", mark: "L", color: "#ff2d20" },
-  { name: "PHP 8.x", mark: "php", color: "#777bb4" },
-  { name: "MySQL", mark: "My", color: "#00758f" },
-  { name: "Redis", mark: "R", color: "#dc382d" },
-  { name: "REST APIs", mark: "{ }", color: "#122948" },
-  { name: "Queues & Jobs", mark: "Q", color: "#5b6cf0" },
-  { name: "Sanctum / JWT", mark: "JWT", color: "#0f766e" },
-  { name: "Blade", mark: "B", color: "#f55247" },
-  { name: "PHPUnit", mark: "PU", color: "#3c9cd7" },
-  { name: "Pest", mark: "P", color: "#c026d3" },
+  { name: "Laravel", icon: siLaravel },
+  { name: "PHP 8.x", icon: siPhp },
+  { name: "MySQL", icon: siMysql },
+  { name: "Redis", icon: siRedis },
+  { name: "JWT", icon: siJsonwebtokens },
+  { name: "Docker", icon: siDocker },
+  { name: "GitHub Actions", icon: siGithubactions },
+  { name: "Git", icon: siGit },
+  { name: "NGINX", icon: siNginx },
+  { name: "Apache", icon: siApache },
 ];
 
 const rowB: Chip[] = [
-  { name: "React.js", mark: "⚛", color: "#61dafb", dark: true },
-  { name: "Vue.js", mark: "V", color: "#42b883" },
-  { name: "JavaScript", mark: "JS", color: "#f7df1e", dark: true },
-  { name: "Tailwind CSS", mark: "~", color: "#38bdf8", dark: true },
-  { name: "Bootstrap", mark: "B", color: "#7952b3" },
-  { name: "HTML5", mark: "5", color: "#e34f26" },
-  { name: "Docker", mark: "D", color: "#2496ed" },
-  { name: "GitHub Actions", mark: "GA", color: "#2088ff" },
-  { name: "Git", mark: "G", color: "#f05032" },
-  { name: "Nginx / Apache", mark: "N", color: "#009639" },
+  { name: "React.js", icon: siReact },
+  { name: "Vue.js", icon: siVuedotjs },
+  { name: "JavaScript", icon: siJavascript },
+  { name: "Tailwind CSS", icon: siTailwindcss },
+  { name: "Bootstrap", icon: siBootstrap },
+  { name: "HTML5", icon: siHtml5 },
+  { name: "CSS", icon: siCss },
+  { name: "jQuery", icon: siJquery },
 ];
 
 const groups = [
@@ -44,18 +65,26 @@ const groups = [
 
 /* ─── Ticker ──────────────────────────────────────────────────────────────── */
 
-const SkillChip = ({ chip }: { chip: Chip }) => (
+const SkillChip = ({ chip }: { chip: Chip }) => {
+  // Near-black marks (e.g. JWT) follow the text colour so they stay visible in dark mode
+  const [r, g, b] = [0, 2, 4].map((i) => parseInt(chip.icon.hex.slice(i, i + 2), 16) / 255);
+  const isDarkMark = 0.2126 * r + 0.7152 * g + 0.0722 * b < 0.12;
+  return (
   <div className="shrink-0 flex items-center gap-3 rounded-lg bg-card pl-2 pr-6 py-2 shadow-[0_0_0_1px_hsl(var(--border)),0_4px_12px_-6px_rgba(7,49,80,0.15)]">
-    <span
-      className={`flex h-12 w-12 items-center justify-center rounded-md text-sm font-black ${chip.dark ? "text-[#0b1a2b]" : "text-white"}`}
-      style={{ backgroundColor: chip.color }}
-      aria-hidden
-    >
-      {chip.mark}
+    <span className="flex h-12 w-12 items-center justify-center rounded-md bg-secondary" aria-hidden>
+      <svg
+        viewBox="0 0 24 24"
+        className="h-7 w-7"
+        fill={isDarkMark ? "currentColor" : `#${chip.icon.hex}`}
+        role="img"
+      >
+        <path d={chip.icon.path} />
+      </svg>
     </span>
     <span className="text-lg md:text-xl font-semibold whitespace-nowrap">{chip.name}</span>
   </div>
-);
+  );
+};
 
 const Ticker = ({ chips, reverse }: { chips: Chip[]; reverse?: boolean }) => {
   const reduce = useReducedMotion();
