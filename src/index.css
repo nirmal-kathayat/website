@@ -222,8 +222,13 @@
 }
 @media (min-width: 768px) {
   .hero-portrait {
-    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 16%, #000 84%, transparent 100%);
-    mask-image: linear-gradient(to right, transparent 0%, #000 16%, #000 84%, transparent 100%);
+    /* side fade × bottom fade: the portrait floats above the fold, so its cut edge dissolves too */
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 16%, #000 84%, transparent 100%),
+      linear-gradient(to bottom, #000 72%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to right, transparent 0%, #000 16%, #000 84%, transparent 100%),
+      linear-gradient(to bottom, #000 72%, transparent 100%);
+    mask-composite: intersect;
   }
 }
 

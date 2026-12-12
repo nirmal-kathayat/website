@@ -271,7 +271,7 @@ const ExperienceSection = () => {
           </div>
           <motion.a
             variants={item}
-            href="/resume_1.pdf"
+            href="/Nirmal-Kathayat-Resume.pdf"
             target="_blank"
             rel="noopener"
             className="group inline-flex items-center gap-1 self-start md:self-auto font-semibold border-b border-current pb-0.5 hover:text-[#00b865] transition-colors"

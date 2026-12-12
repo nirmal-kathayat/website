@@ -164,7 +164,7 @@ const ContactSection = () => {
           </motion.ul>
 
           <motion.p variants={item} className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm">
-            <a href="/resume_1.pdf" target="_blank" rel="noopener" className="underline underline-offset-4 hover:text-[#00b865]">Resume (PDF)</a>
+            <a href="/Nirmal-Kathayat-Resume.pdf" target="_blank" rel="noopener" className="underline underline-offset-4 hover:text-[#00b865]">Resume (PDF)</a>
             <a href="https://www.linkedin.com/in/nirmal-kathayat-983899314/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-[#00b865]">LinkedIn</a>
             <a href="https://github.com/nirmal-kathayat" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-[#00b865]">GitHub</a>
           </motion.p>

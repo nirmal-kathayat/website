@@ -40,7 +40,7 @@ const columns: { title: string; links: { label: string; href: string; external?:
       { label: "Email", href: `mailto:${EMAIL}` },
       { label: "WhatsApp", href: "https://wa.me/9779865746643", external: true },
       { label: "LinkedIn", href: "https://www.linkedin.com/in/nirmal-kathayat-983899314/", external: true },
-      { label: "Resume (PDF)", href: "/resume_1.pdf", external: true },
+      { label: "Resume (PDF)", href: "/Nirmal-Kathayat-Resume.pdf", external: true },
     ],
   },
 ];

@@ -176,7 +176,7 @@ const Navbar = () => {
         {/* Actions */}
         <div className="flex items-center gap-1.5 md:gap-2.5">
           <a
-            href="/resume_1.pdf"
+            href="/Nirmal-Kathayat-Resume.pdf"
             target="_blank"
             rel="noopener"
             className="hidden md:inline-flex items-center gap-1 px-3 text-sm font-semibold hover:text-[#00dc78] transition-colors duration-300"
@@ -279,7 +279,7 @@ const Navbar = () => {
             {/* Wide cards */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mt-3">
               <a
-                href="/resume_1.pdf"
+                href="/Nirmal-Kathayat-Resume.pdf"
                 target="_blank"
                 rel="noopener"
                 className="group flex items-center gap-4 rounded-2xl border border-white/30 p-4 md:p-5 hover:border-white transition-colors duration-300"
